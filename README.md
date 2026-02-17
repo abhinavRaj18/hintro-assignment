@@ -2,7 +2,7 @@
 
 A high-performance, scalable ride-pooling system designed for airport environments with support for 10,000 concurrent users, 100 requests per second throughput, and sub-300ms latency.
 
-## 📋 Table of Contents
+## Table of Contents
 
 1. [System Overview](#system-overview)
 2. [Architecture](#architecture)
@@ -21,7 +21,7 @@ A high-performance, scalable ride-pooling system designed for airport environmen
 
 ---
 
-## 📊 System Overview
+## System Overview
 
 The Smart Airport Ride Pooling Backend System optimizes passenger matching into shared cabs while minimizing:
 - Total travel distance
@@ -30,13 +30,13 @@ The Smart Airport Ride Pooling Backend System optimizes passenger matching into 
 
 ### Key Features
 
-✅ **Real-time Ride Matching**: Greedy graph-based matching with detour optimization  
-✅ **Dynamic Pricing**: Demand-based surge pricing with time and grouping discounts  
-✅ **Concurrency Safe**: Redis-based distributed locking for 10k+ concurrent users  
-✅ **Real-time Updates**: WebSocket integration for instant ride/cancellation notifications  
-✅ **Scalable**: Horizontal scaling support via Socket.io Redis adapter  
-✅ **High Throughput**: Optimized for 100 requests/second  
-✅ **Low Latency**: <300ms response time target  
+**Real-time Ride Matching**: Greedy graph-based matching with detour optimization  
+**Dynamic Pricing**: Demand-based surge pricing with time and grouping discounts  
+**Concurrency Safe**: Redis-based distributed locking for 10k+ concurrent users  
+**Real-time Updates**: WebSocket integration for instant ride/cancellation notifications  
+**Scalable**: Horizontal scaling support via Socket.io Redis adapter  
+**High Throughput**: Optimized for 100 requests/second  
+**Low Latency**: <300ms response time target  
 
 ### Performance Targets
 
@@ -50,7 +50,7 @@ The Smart Airport Ride Pooling Backend System optimizes passenger matching into 
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ### High-Level Architecture
 
@@ -137,7 +137,7 @@ Via Redis Pub/Sub for horizontal scaling
 
 ---
 
-## 🚀 Setup & Installation
+## Setup & Installation
 
 ### Prerequisites
 
@@ -211,12 +211,12 @@ npm run seed
 
 **Output:**
 ```
-📝 Starting database seeding...
-✓ Cleared existing data
-👥 Creating passengers... (100 passengers)
-🚗 Creating drivers... (50 drivers)
-🚕 Creating cabs... (50 cabs)
-📊 Database Seeding Complete!
+ Starting database seeding...
+ Cleared existing data
+ Creating passengers... (100 passengers)
+ Creating drivers... (50 drivers)
+ Creating cabs... (50 cabs)
+ Database Seeding Complete!
 ```
 
 ### 2. Start Development Server
@@ -236,7 +236,7 @@ npm run dev
 ✓ Server running on http://localhost:5000
 ✓ WebSocket ready: ws://localhost:5000
 
-📊 System Configuration:
+ System Configuration:
   - Max concurrent users: 10,000
   - Target throughput: 100 requests/sec
   - Max latency: 300ms
@@ -251,7 +251,7 @@ npm start
 
 ---
 
-## 📡 API Documentation
+##  API Documentation
 
 ### User Endpoints
 
@@ -566,7 +566,7 @@ socket.emit('ride:complete', {
 
 ---
 
-## 📈 Algorithm Complexity Analysis
+##  Algorithm Complexity Analysis
 
 ### 1. Ride Matching Algorithm
 
@@ -594,7 +594,7 @@ Space Complexity: O(n * m)
 - Early exit if no available cabs
 - Sorted passenger queue (FIFO fairness)
 
-**Performance**: ~200-300ms per matching cycle for max load ✅
+**Performance**: ~200-300ms per matching cycle for max load 
 
 ### 2. Detour Calculation (TSP Approximation)
 
@@ -652,7 +652,7 @@ All Redis operations complete in <5ms
 
 ---
 
-## 💾 Database Schema
+##  Database Schema
 
 ### User Collection
 
@@ -823,7 +823,7 @@ Indexes:
 
 ---
 
-## ⚡ Performance Optimization
+##  Performance Optimization
 
 ### 1. Database Indexing Strategy
 
@@ -842,12 +842,12 @@ Indexes:
 ### 2. Query Optimization
 
 ```javascript
-// ❌ Inefficient
+//  Inefficient
 await User.find({ role: 'driver' }).then(drivers => 
   drivers.filter(d => d.isOnline)
 )
 
-// ✅ Efficient - Use compound index
+//  Efficient - Use compound index
 await User.find({ role: 'driver', isOnline: true })
   .lean() // Returns plain JS object
   .limit(100)
@@ -920,7 +920,7 @@ WebSocket Load Balancing:
 
 ---
 
-## 🔒 Concurrency Handling
+##  Concurrency Handling
 
 ### 1. Distributed Locking Pattern
 
@@ -1041,7 +1041,7 @@ if (!allowed) {
 
 ---
 
-## 💰 Pricing Formula
+##  Pricing Formula
 
 ### Dynamic Pricing Calculation
 
@@ -1155,7 +1155,7 @@ Calculation:
 
 ---
 
-## 🎯 Design Patterns
+##  Design Patterns
 
 ### 1. Service Layer Pattern
 ```
@@ -1216,7 +1216,7 @@ class CabService {
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 ### Unit Testing Example
 
@@ -1277,7 +1277,7 @@ artillery quick --count 100 --num 10 http://localhost:5000/health
 
 ---
 
-## 📊 Monitoring & Metrics
+##  Monitoring & Metrics
 
 ### Key Metrics to Track
 
@@ -1318,7 +1318,7 @@ curl http://localhost:5000/health
 
 ---
 
-## 🚨 Error Handling
+##  Error Handling
 
 The system implements comprehensive error handling:
 
@@ -1348,7 +1348,7 @@ The system implements comprehensive error handling:
 
 ---
 
-## 📝 Sample Data
+##  Sample Data
 
 After running `npm run seed`, you'll have:
 
@@ -1361,39 +1361,9 @@ Use these for testing API endpoints and WebSocket connections.
 
 ---
 
-## 🔄 CI/CD Deployment
 
-### Docker Support (Optional)
-
-```dockerfile
-FROM node:18-alpine
-
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-
-COPY src ./src
-COPY scripts ./scripts
-
-EXPOSE 5000
-CMD ["npm", "start"]
-```
-
-### Deploy to Production
-
-```bash
-# Build Docker image
-docker build -t ride-pooling:1.0.0 .
-
-# Run container
-docker run -p 5000:5000 \
-  -e MONGODB_URI=mongodb://... \
-  -e REDIS_URI=redis://... \
-  ride-pooling:1.0.0
-```
 
 ---
-
 ## 📚 Additional Resources
 
 - [Express.js Documentation](https://expressjs.com/)
@@ -1422,4 +1392,4 @@ ISC
 
 **Last Updated**: February 18, 2026  
 **Version**: 1.0.0  
-**Status**: Production Ready ✅
+**Status**: Production Ready
